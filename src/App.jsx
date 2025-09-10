@@ -1,9 +1,6 @@
-// src/App.jsx
 import React from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
-
-
 import Home from './pages/Home'
 import CarDetails from './pages/CarDetails'
 import Cars from './pages/Cars'
@@ -20,7 +17,8 @@ import { useAppContext } from './context/AppContext'
 
 const App = () => {
   const { showLogin } = useAppContext()
-  const isOwnerPath = useLocation().pathname.startsWith('/owner')
+  const location = useLocation()
+  const isOwnerPath = location.pathname.startsWith('/owner')
 
   return (
     <>
@@ -34,6 +32,8 @@ const App = () => {
         <Route path="/car-details/:id" element={<CarDetails />} />
         <Route path="/cars" element={<Cars />} />
         <Route path="/my-bookings" element={<Mybooking />} />
+
+        {/* Owner Dashboard Routes */}
         <Route path="/owner" element={<Layout />}>
           <Route index element={<Dashboard />} />
           <Route path="add-car" element={<Addcar />} />

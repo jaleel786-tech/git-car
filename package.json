@@ -1,5 +1,5 @@
 {
-  
+  "homepage": "https://jaleel786-tech.github.io/git-car",
   "name": "client",
   "private": true,
   "version": "0.0.0",
@@ -8,9 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "preinstall": "npm cache clean --force"
-
-  
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",

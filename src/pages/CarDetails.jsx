@@ -29,13 +29,17 @@ const CarDetails = () => {
         toast.error(data.message)
       }
     } catch (error) {
-      toast.error(error.message)
+      toast.error(error.response?.data?.message || error.message)
     }
   }
 
   useEffect(() => {
     setCar(cars.find((car) => String(car._id) === String(id)))
   }, [cars, id])
+
+  if (cars.length && !car) {
+    return <div className="p-10 text-center text-gray-500">Car not found</div>
+  }
 
   return car ? (
     <div className="px-6 md:px-16 lg:px-24 xl:px-32 mt-16">
@@ -128,7 +132,7 @@ const CarDetails = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.6 }}
           onSubmit={handleSubmit}
-          className="shadow-lg h-max sticky top-18 rounded-xl p-6 space-y-6 text-gray-500"
+          className="shadow-lg h-max sticky top-[72px] rounded-xl p-6 space-y-6 text-gray-500"
         >
           <p className="flex items-center justify-between text-2xl text-gray-800 font-semibold">
             {currency}
@@ -159,6 +163,7 @@ const CarDetails = () => {
               className="border border-borderColor px-3 py-2 rounded-lg"
               required
               id="return-date"
+              min={pickupDate || new Date().toISOString().split('T')[0]}
             />
           </div>
 

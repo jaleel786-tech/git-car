@@ -31,6 +31,8 @@ const Addcar = () => {
     try {
       const formData = new FormData()
       formData.append('image', image)
+
+      // send car data as JSON string
       formData.append(
         'carData',
         JSON.stringify({
@@ -74,6 +76,7 @@ const Addcar = () => {
         title="Add new car"
         subTitle="Fill in details to list a new car for booking, including pricing, availability, and car specification."
       />
+
       <form
         onSubmit={onSubmitHandler}
         className="flex flex-col gap-5 text-gray-500 text-sm mt-6 max-w-xl"
@@ -83,7 +86,7 @@ const Addcar = () => {
           <label htmlFor="car-image">
             <img
               src={image ? URL.createObjectURL(image) : assets.upload_icon}
-              alt=""
+              alt="upload"
               className="h-14 rounded cursor-pointer"
             />
             <input
@@ -131,6 +134,8 @@ const Addcar = () => {
             <input
               type="number"
               placeholder="2025"
+              min="1900"
+              max={new Date().getFullYear() + 1}
               required
               className="px-3 py-2 mt-1 border border-borderColor rounded-md outline-none"
               value={car.year}
@@ -142,6 +147,7 @@ const Addcar = () => {
             <input
               type="number"
               placeholder="100"
+              min="1"
               required
               className="px-3 py-2 mt-1 border border-borderColor rounded-md outline-none"
               value={car.pricePerDay}
@@ -201,6 +207,7 @@ const Addcar = () => {
             <input
               type="number"
               placeholder="4"
+              min="1"
               required
               className="px-3 py-2 mt-1 border border-borderColor rounded-md outline-none"
               value={car.seating_capacity}
@@ -242,9 +249,11 @@ const Addcar = () => {
         </div>
 
         <button
-          className="flex items-center gap-2 px-4 py-2.5 mt-4 bg-primary text-white rounded-md font-medium w-max cursor-pointer"
+          type="submit"
+          disabled={isLoading}
+          className="flex items-center gap-2 px-4 py-2.5 mt-4 bg-primary text-white rounded-md font-medium w-max cursor-pointer disabled:opacity-50"
         >
-          <img src={assets.tick_icon} alt="" />
+          <img src={assets.tick_icon} alt="submit" />
           {isLoading ? 'Listing...' : 'List Your Car'}
         </button>
       </form>
@@ -253,3 +262,5 @@ const Addcar = () => {
 }
 
 export default Addcar
+
+

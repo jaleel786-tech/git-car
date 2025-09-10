@@ -8,16 +8,14 @@ import Newsletter from '../components/Newsletter'
 const Home = () => {
   return (
     <>
-    <Hero/>
-    <Featuredsection/>
-    <Banner/>
-    <Testimonial/>
-    <Newsletter/>
-    
-
-        
+      <Hero />
+      <Featuredsection />
+      <Banner />
+      <Testimonial />
+      <Newsletter />
     </>
   )
 }
 
 export default Home
+

@@ -1,37 +1,68 @@
-import React from 'react'
-import { assets } from '../assets/assets'
-import { motion } from 'motion/react'
+import React from 'react';
+import { assets } from '../assets/assets';
+import { motion } from 'framer-motion'; // Corrected import for motion
 
 const Footer = () => {
     return (
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className='px-6 md:px-16 lg:px-24 xl:px-32 mt-60 text-sm text-gray-500'>
-
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
-                className='flex flex-wrap justify-between items-start gap-8 pb-6 border-borderColor border-b'>
+        <motion.div 
+            initial={{ opacity: 0, y: 30 }} 
+            whileInView={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.6 }}
+            className="px-6 md:px-16 lg:px-24 xl:px-32 mt-60 text-sm text-gray-500"
+        >
+            <motion.div 
+                initial={{ opacity: 0, y: 20 }} 
+                whileInView={{ opacity: 1, y: 0 }} 
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="flex flex-wrap justify-between items-start gap-8 pb-6 border-borderColor border-b"
+            >
                 <div>
-                    <motion.img initial={{ opacity: 1 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.3 }}
-                        src={assets.logo} alt="logo" className=' h-8 md:h-9' />
-
-                    <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.4 }}
-                        className='max-w-80 mt-3'>
+                    <motion.img 
+                        initial={{ opacity: 1 }} 
+                        whileInView={{ opacity: 1 }} 
+                        transition={{ duration: 0.5, delay: 0.3 }}
+                        src={assets.logo} 
+                        alt="Company logo" // Updated alt text
+                        className="h-8 md:h-9"
+                    />
+                    <motion.p 
+                        initial={{ opacity: 0 }} 
+                        whileInView={{ opacity: 1 }} 
+                        transition={{ duration: 0.5, delay: 0.4 }}
+                        className="max-w-80 mt-3"
+                    >
                         Premium car rental services with a wide selection of luxury and everyday vehicles for all your driving needs.
                     </motion.p>
-
-                    <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.5 }}
-                        className='flex items-center gap-3 mt-6'>
-                        <a href="#"><img src={assets.facebook_logo} className='w-5 h-5' alt="" /></a>
-                        <a href="#"><img src={assets.instagram_logo} className='w-5 h-5' alt="" /></a>
-                        <a href="#"><img src={assets.twitter_logo} className='w-5 h-5' alt="" /></a>
-                        <a href="#"><img src={assets.gmail_logo} className='w-5 h-5' alt="" /></a>
-
+                    <motion.div 
+                        initial={{ opacity: 0 }} 
+                        whileInView={{ opacity: 1 }} 
+                        transition={{ duration: 0.5, delay: 0.5 }}
+                        className="flex items-center gap-3 mt-6"
+                    >
+                        <a href="#" aria-label="Facebook">
+                            <img src={assets.facebook_logo} className="w-5 h-5" alt="Facebook logo" />
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <img src={assets.instagram_logo} className="w-5 h-5" alt="Instagram logo" />
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <img src={assets.twitter_logo} className="w-5 h-5" alt="Twitter logo" />
+                        </a>
+                        <a href="#" aria-label="Gmail">
+                            <img src={assets.gmail_logo} className="w-5 h-5" alt="Gmail logo" />
+                        </a>
                     </motion.div>
                 </div>
-                <motion.div initial={{opacity:0, y:20}} whileInView={{opacity:1, y:0}} transition={{duration:0.6, delay:0.4}}
-                 className='flex flex-wrap justify-between w-1/2 gap-8'>
+
+                <motion.div 
+                    initial={{ opacity: 0, y: 20 }} 
+                    whileInView={{ opacity: 1, y: 0 }} 
+                    transition={{ duration: 0.6, delay: 0.4 }}
+                    className="flex flex-wrap justify-between w-1/2 gap-8"
+                >
                     <div>
-                        <h2 className='text-base font-medium text-gray-800 uppercase'>Quick Links</h2>
-                        <ul className='mt-3 flex flex-col gap-1.5 '>
+                        <h2 className="text-base font-medium text-gray-800 uppercase">Quick Links</h2>
+                        <ul className="mt-3 flex flex-col gap-1.5">
                             <li><a href="#">Home</a></li>
                             <li><a href="#">Browse Cars</a></li>
                             <li><a href="#">List Your Cars</a></li>
@@ -39,42 +70,36 @@ const Footer = () => {
                         </ul>
                     </div>
 
-                    
-                <div>
-                    <h2 className='text-base font-medium text-gray-800 uppercase'>Resources</h2>
-                    <ul className='mt-3 flex flex-col gap-1.5 '>
-                        <li><a href="#">Help Center</a></li>
-                        <li><a href="#">Terms Of Service</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Insurance</a></li>
-                    </ul>
-                </div>
+                    <div>
+                        <h2 className="text-base font-medium text-gray-800 uppercase">Resources</h2>
+                        <ul className="mt-3 flex flex-col gap-1.5">
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Terms Of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Insurance</a></li>
+                        </ul>
+                    </div>
 
-                  <div>
-                    <h2 className='text-base font-medium text-gray-800 uppercase'>Contact</h2>
-                    <ul className='mt-3 flex flex-col gap-1.5 '>
-                        <li>1234 Luxury Drive</li>
-                        <li>Sans Francisco CA 98790</li>
-                        <li>+91 7643920348</li>
-                        <li>jaleel@5265gmail.com</li>
-                    </ul>
-                </div>
-
+                    <div>
+                        <h2 className="text-base font-medium text-gray-800 uppercase">Contact</h2>
+                        <ul className="mt-3 flex flex-col gap-1.5">
+                            <li>1234 Luxury Drive</li>
+                            <li>San Francisco, CA 98790</li>
+                            <li>+91 7643920348</li>
+                            <li>jaleel@5265gmail.com</li>
+                        </ul>
+                    </div>
                 </motion.div>
-
-
-
-
-              
-
-
-
             </motion.div>
 
-            <motion.div initial={{opacity:0,y:10}} whileInView={{opacity:1,y:0}} transition={{duration:0.6,delay:0.6}}
-             className='flex flex-col md:flex-row gap-2 items-center justify-between py-5'>
+            <motion.div 
+                initial={{ opacity: 0, y: 10 }} 
+                whileInView={{ opacity: 1, y: 0 }} 
+                transition={{ duration: 0.6, delay: 0.6 }}
+                className="flex flex-col md:flex-row gap-2 items-center justify-between py-5"
+            >
                 <p>© {new Date().getFullYear()} Brand. All rights reserved.</p>
-                <ul className='flex items-center gap-4'>
+                <ul className="flex items-center gap-4">
                     <li><a href="#">Privacy</a></li>
                     <li>|</li>
                     <li><a href="#">Terms</a></li>
@@ -83,7 +108,8 @@ const Footer = () => {
                 </ul>
             </motion.div>
         </motion.div>
-    )
-}
+    );
+};
 
-export default Footer
+export default Footer;
+
